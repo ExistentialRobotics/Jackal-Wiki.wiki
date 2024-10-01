@@ -9,12 +9,28 @@ Steps:
 2. use `ssh administrator@192.168.<router-specific-number>.<device-specific-number>` Where `router-specific-number` (`10` for Wavlink5G, `131` for ethernet) is shared by both devices, either from the router or from a static ip you set on your ethernet connection. As an example, if your local ethernet address is `192.168.50.10` you will not be able to ssh to the jackal because the `router-specific-number` is different. `device-specific-number` is like a device id, which should be labeled on the jackal, if you are using ethernet, it is always `1`. For example, connecting over ethernet would be `ssh administrator@192.168.131.1` 
 3. use `ssh -X ...` to allow for x11 forwarding 
 
+## Connecting Jackal to Mobile Hotspot:
+1. SSH into Jackal either through wired conenction or through network.'
+2. 'cd ~'
+3. 'ls /etc/netplan' to show existing network configurations that the Jackal will attempt to connect to on boot. By default, Jackal attempts connection in the order of highest to lowest.
+4. 'cp /etc/netplan/99-erl- /etc/netplan/<some-filename>'
+5. Reboot Jackal.
+
 ## TFs
 To create a pdf for the TF tree of the robot:
 
 `rosrun tf2_tools view_frames.py`
 
 ## Jackal Ros service
+To restart 'ros.service': 'sudo systemctl restart ros.service'
+   'ros.service' runs on boot and calls '/usr/sbin/ros-start'
+To stop 'ros.service': 'sudo systemctl stop ros.service'
+   'ros.service' stops with '/usr/sbin/ros-stop'
+To view status of 'ros.service': 'systemctl list-units --type=service --all | grep ros'
+   Check for 'active' and 'running'
+
+ROS launch files launched on startup are in '/etc/ros/noetic/ros.d'
+Avoid making edits to /home/administrator/catkin_ws since it runs on startup.
 
 ##
 ### 
