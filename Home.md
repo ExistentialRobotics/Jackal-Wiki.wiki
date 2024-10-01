@@ -22,21 +22,18 @@ To create a pdf for the TF tree of the robot:
 `rosrun tf2_tools view_frames.py`
 
 ## Jackal Ros service
-To restart `ros.service`: `sudo systemctl restart ros.service`
+* To restart `ros.service`: `sudo systemctl restart ros.service`
+   * `ros.service` runs on boot and calls `/usr/sbin/ros-start` which is auto-generated
+* To stop `ros.service`: `sudo systemctl stop ros.service`
+*    `ros.service` stops with `/usr/sbin/ros-stop`
 
-   `ros.service` runs on boot and calls `/usr/sbin/ros-start`
+* To view status of `ros.service`: `systemctl list-units --type=service --all | grep ros`
 
-To stop `ros.service`: `sudo systemctl stop ros.service`
+*    Check for 'active' and 'running'
 
-   `ros.service` stops with `/usr/sbin/ros-stop`
+* ROS launch files launched on startup are in '/etc/ros/noetic/ros.d'
 
-To view status of `ros.service`: `systemctl list-units --type=service --all | grep ros`
-
-   Check for 'active' and 'running'
-
-ROS launch files launched on startup are in '/etc/ros/noetic/ros.d'
-
-Avoid making edits to /home/administrator/catkin_ws since it runs on startup.
+* Avoid making edits to /home/administrator/catkin_ws since it runs on startup.
 
 ##
 ### 
