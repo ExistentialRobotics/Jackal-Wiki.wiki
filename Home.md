@@ -40,7 +40,7 @@ Jackal2:
 * Changed tf prefixes to include /jackal2 in:
    * `/etc/ros/noetic/ros.d/ouster.launch`
    * `/home/administrator/catkin_ws/src/jackal/jackal_description/launch/description.launch`
-   * `~jackal_robot/src/jackal_public/jackal_viz/rviz/robot.rviz` - for local machine for vizualization
+   * `~jackal_robot/src/jackal_public/jackal_viz/rviz/robot.rviz` - change TF Prefix and Fixed Frame on local machine
    * `/etc/ros/noetic/ros.d/um7.launch`
    * `~/catkin_ws/src/jackal/jackal_control/config/robot_localization.yaml`
    * `~/catkin_ws/src/jackal/jackal_control/launch/teleop.launch` - for interactive_marker_twist_server
