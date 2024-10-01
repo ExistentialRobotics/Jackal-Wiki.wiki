@@ -21,7 +21,7 @@ To create a pdf for the TF tree of the robot:
 
 `rosrun tf2_tools view_frames.py`
 
-## Jackal Ros service
+## Jackal ROS Service
 * To restart `ros.service`: `sudo systemctl restart ros.service`
    * `ros.service` runs on boot and calls `/usr/sbin/ros-start` which is auto-generated
 * To stop `ros.service`: `sudo systemctl stop ros.service`
@@ -30,6 +30,12 @@ To create a pdf for the TF tree of the robot:
    * Check for 'active' and 'running'
 * ROS launch files launched on startup are in '/etc/ros/noetic/ros.d'
 * Avoid making edits to /home/administrator/catkin_ws since it runs on startup.
+
+## Changes:
+Jackal1:
+* 
+Jackal2:
+*
 
 ##
 ### 
