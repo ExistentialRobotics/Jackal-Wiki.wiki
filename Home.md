@@ -10,7 +10,7 @@ Steps:
 3. use `ssh -X ...` to allow for x11 forwarding 
 
 ## Connecting Jackal to Mobile Hotspot:
-1. SSH into Jackal either through wired conenction or through network.'
+1. SSH into Jackal either through wired conenction or through network.
 2. 'cd ~'
 3. 'ls /etc/netplan' to show existing network configurations that the Jackal will attempt to connect to on boot. By default, Jackal attempts connection in the order of highest to lowest.
 4. 'cp /etc/netplan/99-erl- /etc/netplan/<some-filename>'
