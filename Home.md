@@ -11,9 +11,9 @@ Steps:
 
 ## Connecting Jackal to Mobile Hotspot:
 1. SSH into Jackal either through wired conenction or through network.
-2. 'cd ~'
-3. 'ls /etc/netplan' to show existing network configurations that the Jackal will attempt to connect to on boot. By default, Jackal attempts connection in the order of highest to lowest.
-4. 'cp /etc/netplan/99-erl- /etc/netplan/<some-filename>'
+2. `cd ~`
+3. `ls /etc/netplan` to show existing network configurations that the Jackal will attempt to connect to on boot. By default, Jackal attempts connection in the order of highest to lowest.
+4. `cp /etc/netplan/99-erl- /etc/netplan/<some-filename>`
 5. Reboot Jackal.
 
 ## TFs
@@ -22,11 +22,11 @@ To create a pdf for the TF tree of the robot:
 `rosrun tf2_tools view_frames.py`
 
 ## Jackal Ros service
-To restart 'ros.service': 'sudo systemctl restart ros.service'
-   'ros.service' runs on boot and calls '/usr/sbin/ros-start'
-To stop 'ros.service': 'sudo systemctl stop ros.service'
-   'ros.service' stops with '/usr/sbin/ros-stop'
-To view status of 'ros.service': 'systemctl list-units --type=service --all | grep ros'
+To restart `ros.service`: `sudo systemctl restart ros.service`
+   `ros.service` runs on boot and calls `/usr/sbin/ros-start`
+To stop `ros.service`: `sudo systemctl stop ros.service`
+   `ros.service` stops with `/usr/sbin/ros-stop`
+To view status of `ros.service`: `systemctl list-units --type=service --all | grep ros`
    Check for 'active' and 'running'
 
 ROS launch files launched on startup are in '/etc/ros/noetic/ros.d'
