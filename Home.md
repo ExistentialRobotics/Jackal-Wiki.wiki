@@ -23,6 +23,7 @@ To create a pdf for the TF tree of the robot:
 
 ## Jackal Ros service
 To restart `ros.service`: `sudo systemctl restart ros.service`
+
    `ros.service` runs on boot and calls `/usr/sbin/ros-start`
 To stop `ros.service`: `sudo systemctl stop ros.service`
    `ros.service` stops with `/usr/sbin/ros-stop`
