@@ -36,6 +36,7 @@ Jackal1:
 * N/A
 
 Jackal2:
+* Added alias to cd  to `/etc/ros/noetic/ros.d` called `ros_startup`
 * Created new `/etc/ros/noetic/ros.d` folder to remove unnecessary launch files.
 * added `ROBOT_NAMESPACE=jackal2` to `/etc/environment/`
 * Edit to ros.service in `/lib/systemd/system/ros.service` add `EnvironmentFile="/etc/environment"` so that it will read the `ROBOT_NAMESPACE` environment variable 
