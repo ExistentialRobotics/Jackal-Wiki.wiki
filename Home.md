@@ -37,6 +37,8 @@ Jackal1:
 
 Jackal2:
 * Created new `/etc/ros/noetic/ros.d` folder to remove unnecessary launch files.
+* added `ROBOT_NAMESPACE=jackal2` to `/etc/environment/`
+* Edit to ros.service in `/lib/systemd/system/ros.service` add `EnvironmentFile="/etc/environment"` so that it will read the `ROBOT_NAMESPACE` environment variable 
 * Changed tf prefixes to include /jackal2 in:
    * `~/dcist/SFSAM/realsense.sh` - Does this need to have a call to the env var?
    * `/etc/ros/noetic/ros.d/ouster.launch`
@@ -46,8 +48,7 @@ Jackal2:
    * `~/catkin_ws/src/jackal/jackal_control/config/robot_localization.yaml`
    * `~/catkin_ws/src/jackal/jackal_control/launch/teleop.launch` - for interactive_marker_twist_server
    * TODO: use `ROBOT_NAMESPACE=jackal2`
-* Removed ekf_localization from starting on boot:
-   * set env var `ENABLE_EKF=0` inside `/etc/environment` 
+* Removed ekf_localization from starting on boot by setting default arg to 0
 
 ##
 ### 
