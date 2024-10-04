@@ -48,7 +48,6 @@ Jackal2:
    * `/etc/ros/noetic/ros.d/um7.launch`
    * `~/catkin_ws/src/jackal/jackal_control/config/robot_localization.yaml`
    * `~/catkin_ws/src/jackal/jackal_control/launch/teleop.launch` - for interactive_marker_twist_server
-   * TODO: use `ROBOT_NAMESPACE=jackal2`
 * Removed ekf_localization from starting on boot by setting default arg to 0
 
 ##
