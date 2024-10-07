@@ -34,24 +34,6 @@ To create a pdf for the TF tree of the robot:
 ## Guide To Jackal ROS Startup and Configuration
 On startup the systemd service `ros.service` with a unit file at `/lib/systemd/system/ros.service` runs automatically that calls the `/usr/sbin/ros-start` script and on shutdown of `ros.service` calls `/usr/sbin/ros-stop`. The `ros-start` script will call all launch files in `/etc/ros/noetic/ros.d` with no arguments (default values are important here). This is called from the systemd program, and uses an environment specified in the `/lib/systemd/system/ros.service` file. We have modified this file to include `/etc/environment` so we can set a `ROBOT_NAMESPACE` environment vairalbe that is visable system wide. Other variables can be set here, but take care as they are applied to all users on the system, including root, so don't include things like `PYTHON_PATH`, these belong in your `.bashrc` file of the user.  
 
-## Changes:
-Jackal1:
-* N/A
-
-Jackal2:
-* Added alias to cd  to `/etc/ros/noetic/ros.d` called `ros_startup`
-* Created new `/etc/ros/noetic/ros.d` folder to remove unnecessary launch files.
-* added `ROBOT_NAMESPACE=jackal2` to `/etc/environment/`
-* Edit to ros.service in `/lib/systemd/system/ros.service` add `EnvironmentFile=/etc/environment` so that it will read the `ROBOT_NAMESPACE` environment variable 
-* Changed tf prefixes to include /jackal2 in:
-   * `~/dcist/SFSAM/realsense.sh` - Does this need to have a call to the env var?
-   * `/etc/ros/noetic/ros.d/ouster.launch`
-   * `/home/administrator/catkin_ws/src/jackal/jackal_description/launch/description.launch`
-   * `~/jackal_robot/src/jackal_public/jackal_viz/rviz/robot.rviz` - change TF Prefix and Fixed Frame on local machine
-   * `/etc/ros/noetic/ros.d/um7.launch`
-   * `~/catkin_ws/src/jackal/jackal_control/config/robot_localization.yaml`
-   * `~/catkin_ws/src/jackal/jackal_control/launch/teleop.launch` - for interactive_marker_twist_server
-* Removed ekf_localization from starting on boot by setting default arg to 0
 
 ##
 ### 
