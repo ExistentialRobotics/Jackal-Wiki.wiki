@@ -5,6 +5,8 @@ Jackal1:
 * added `ROBOT_NAMESPACE=jackal2` to `/etc/environment/`
 * Edit to ros.service in `/lib/systemd/system/ros.service` add `EnvironmentFile=/etc/environment` so that it will read the `ROBOT_NAMESPACE` 
 * added `jackal_description` to `/home/administrator/catkin_ws/src` to set the namespace of the tf_tree
+* added startup launch files to `/etc/ros/noetic/ros.d` for the realsense camera and realsense static tf.
+
 
 
 Jackal2:
