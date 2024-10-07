@@ -29,7 +29,10 @@ To create a pdf for the TF tree of the robot:
 * To view status of `ros.service`: `systemctl list-units --type=service --all | grep ros`
    * Check for 'active' and 'running'
 * ROS launch files launched on startup are in `/etc/ros/noetic/ros.d`
-* Avoid making edits to `/home/administrator/catkin_ws` since it runs on startup.
+* Take care in making edits to `/home/administrator/catkin_ws` since it runs on startup.
+
+## Guide To Jackal ROS Startup and Configuration
+On startup the systemd service `ros.service` with a unit file at `/lib/systemd/system/ros.service` runs automatically that calls the `/usr/sbin/ros-start` script and on shutdown of `ros.service` calls `/usr/sbin/ros-stop`. The `ros-start` script will call all launch files in `/etc/ros/noetic/ros.d` with no arguments (default values are important here). This is called from the systemd program, and uses an environment specified in the `/lib/systemd/system/ros.service` file. We have modified this file to include `/etc/environment` so we can set a `ROBOT_NAMESPACE` environment vairalbe that is visable system wide. Other variables can be set here, but take care as they are applied to all users on the system, including root, so don't include things like `PYTHON_PATH`, these belong in your `.bashrc` file of the user.  
 
 ## Changes:
 Jackal1:
