@@ -48,3 +48,5 @@ Jackals do not have GUI. Follow these steps on your own computer to enable Rviz 
 
 ##
 ### 
+
+## WAVLINK Default Gateway pass: 12345678
